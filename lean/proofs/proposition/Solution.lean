@@ -42,30 +42,32 @@ theorem catalan2_succ (n : ℕ) :
   simp only [Nat.cast_mul]
   split_ifs with hn
   · have hkk : (n / 2, n / 2) ∈ antidiagonal n := by
-      rw [mem_antidiagonal]
+      rw [Finset.HasAntidiagonal.mem_antidiagonal]
       omega
-    rw [← add_sum_erase _ _ hkk, catalan2_pair_sum, add_zero]
+    rw [← Finset.add_sum_erase _ _ hkk, catalan2_pair_sum, add_zero]
     · exact catalan2_mul_self _
     · intro p hp
-      rw [mem_erase, mem_antidiagonal] at hp ⊢
+      rw [Finset.mem_erase, Finset.HasAntidiagonal.mem_antidiagonal] at hp ⊢
+      obtain ⟨hp1, hp2⟩ := hp
       refine ⟨?_, by simp only [Prod.fst_swap, Prod.snd_swap]; omega⟩
       intro h
-      apply hp.1
+      apply hp1
       have h1 := congrArg Prod.fst h
       have h2 := congrArg Prod.snd h
       simp only [Prod.fst_swap, Prod.snd_swap] at h1 h2
       exact Prod.ext h2 h1
     · intro p hp h
-      rw [mem_erase, mem_antidiagonal] at hp
-      apply hp.1
+      rw [Finset.mem_erase, Finset.HasAntidiagonal.mem_antidiagonal] at hp
+      obtain ⟨hp1, hp2⟩ := hp
+      apply hp1
       exact Prod.ext (show p.1 = n / 2 by omega) (show p.2 = n / 2 by omega)
   · apply catalan2_pair_sum
     · intro p hp
-      rw [mem_antidiagonal] at hp ⊢
+      rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp ⊢
       simp only [Prod.fst_swap, Prod.snd_swap]
       omega
     · intro p hp h
-      rw [mem_antidiagonal] at hp
+      rw [Finset.HasAntidiagonal.mem_antidiagonal] at hp
       omega
 
 theorem catalan2_main : ∀ m : ℕ, Odd (catalan m) ↔ ∃ e : ℕ, m + 1 = 2 ^ e := by
